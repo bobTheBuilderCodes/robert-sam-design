@@ -170,7 +170,7 @@ export const fallbackSiteContent: SiteContent = {
   timeline: [
     {
       id: "1",
-      period: "2022",
+      period: "Oct 2021 - Sept 2022",
       title: "Digital Innovation Programme in UI UX Design",
       company: "AmaliTech gGmbH",
       summary: "Built practical foundations in UX research, wireframing, visual design, prototyping, and design thinking through focused product design training."

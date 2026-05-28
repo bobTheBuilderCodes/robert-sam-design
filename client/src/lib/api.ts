@@ -1,5 +1,6 @@
 import { ContactPayload, Project, SiteContent } from "../types";
 import { fallbackProjects, fallbackSiteContent } from "../data/fallback";
+import { hasStoredAdminProjects, readAdminProjects } from "./admin-store";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5000/api";
 
@@ -45,6 +46,10 @@ async function request<T>(path: string, init?: RequestInit, fallback?: T): Promi
 }
 
 export function getProjects() {
+  if (hasStoredAdminProjects()) {
+    return Promise.resolve(readAdminProjects().map(normalizeProject));
+  }
+
   return request<Array<Project & { _id?: string }>>("/projects", undefined, fallbackProjects).then(
     (projects) => projects.map(normalizeProject)
   );
